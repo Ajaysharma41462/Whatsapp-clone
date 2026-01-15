@@ -1,5 +1,6 @@
 import express from "express";
 import "dotenv/config";
+// require('dotenv').config()
 import cookieParser from "cookie-parser";
 import cors from "cors";
 import path from "path";
@@ -8,7 +9,7 @@ import authRoutes from "./routes/auth.route.js";
 import userRoutes from "./routes/user.route.js";
 import chatRoutes from "./routes/chat.route.js";
 
-import { connectDB } from "./lib/db.js";
+import { Connectdb } from "./lib/db.js";
 
 const app = express();
 const PORT = process.env.PORT;
@@ -39,5 +40,5 @@ if (process.env.NODE_ENV === "production") {
 
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
-  connectDB();
+  Connectdb()
 });

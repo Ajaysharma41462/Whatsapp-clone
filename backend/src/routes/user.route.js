@@ -1,5 +1,5 @@
 import express from "express";
-import { protectRoute } from "../middleware/auth.middleware.js";
+import { ProtectRoute } from "../middleware/auth.middleware.js";
 import {
   acceptFriendRequest,
   getFriendRequests,
@@ -12,7 +12,7 @@ import {
 const router = express.Router();
 
 // apply auth middleware to all routes
-router.use(protectRoute);
+router.use(ProtectRoute);
 
 router.get("/", getRecommendedUsers);
 router.get("/friends", getMyFriends);
